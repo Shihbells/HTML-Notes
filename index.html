@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A playful, interactive HTML learning notebook.">
+  <title>HTML Garden — Learn by growing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HTML Garden home">
+        <span class="brand-icon">✿</span>
+        <span>html <b>garden</b></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> your little corner of the web</div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="eyebrow">YOUR NOTEBOOK</p>
+        <h2>Let's grow<br>your skills<span class="pink">.</span></h2>
+        <nav class="lesson-nav" aria-label="HTML lessons">
+          <p class="nav-label">GETTING STARTED</p>
+          <button class="nav-link active" data-lesson="welcome"><span>☀</span> Welcome</button>
+          <p class="nav-label">HTML BASICS</p>
+          <button class="nav-link" data-lesson="structure"><span>⌘</span> Page structure</button>
+          <button class="nav-link" data-lesson="elements"><span>▤</span> Elements & tags</button>
+          <button class="nav-link" data-lesson="text"><span>¶</span> Text & headings</button>
+          <button class="nav-link" data-lesson="links"><span>↗</span> Links</button>
+          <button class="nav-link" data-lesson="images"><span>▧</span> Images</button>
+          <p class="nav-label">YOUR WORKSPACE</p>
+          <button class="nav-link" id="open-snippets"><span>✿</span> My Snippet Garden</button>
+          <button class="nav-link" id="open-notes"><span>✎</span> My Notes</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="content-tools">
+          <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search your notes..." autocomplete="off"></label>
+          <span class="version-pill">HTML • BEGINNER</span>
+        </div>
+
+        <section id="welcome-view" class="view">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="kicker">A FRESH START ✿</span>
+              <h1>Welcome to your<br><span>HTML garden.</span></h1>
+              <p>A cozy little place to collect what you learn, experiment with code, and watch your skills grow.</p>
+              <button class="primary-btn" id="start-learning">Start learning <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun">☀</div><div class="plant-pot">🌱</div>
+              <div class="floating-note note-one">lessons ✎</div>
+              <div class="floating-note note-two">practice ✧</div>
+              <div class="sparkle s-one">✦</div><div class="sparkle s-two">✧</div>
+            </div>
+          </div>
+
+          <div class="section-heading"><div><span class="kicker">YOUR LEARNING PATH</span><h2>Pick a little topic</h2></div><span class="muted">5 short lessons</span></div>
+          <div class="topic-grid">
+            <button class="topic-card peach" data-go="structure"><span class="topic-icon">🧱</span><span class="topic-number">01 · FOUNDATIONS</span><b>Page structure</b><small>Give your page its skeleton.</small><span class="card-arrow">↗</span></button>
+            <button class="topic-card lilac" data-go="elements"><span class="topic-icon">🏷️</span><span class="topic-number">02 · FOUNDATIONS</span><b>Elements & tags</b><small>Understand the building blocks.</small><span class="card-arrow">↗</span></button>
+            <button class="topic-card mint" data-go="text"><span class="topic-icon">📝</span><span class="topic-number">03 · CONTENT</span><b>Text & headings</b><small>Give your content meaning.</small><span class="card-arrow">↗</span></button>
+            <button class="topic-card blue" data-go="links"><span class="topic-icon">🔗</span><span class="topic-number">04 · NAVIGATION</span><b>Links</b><small>Connect pages and places.</small><span class="card-arrow">↗</span></button>
+            <button class="topic-card yellow" data-go="images"><span class="topic-icon">🖼️</span><span class="topic-number">05 · MEDIA</span><b>Images</b><small>Add pictures to your page.</small><span class="card-arrow">↗</span></button>
+          </div>
+
+          <div class="playground-teaser">
+            <div><span class="kicker">HANDS-ON CORNER</span><h2>Curious what your code does?</h2><p>Try changing a line of HTML and see your mini webpage update.</p></div>
+            <button class="secondary-btn" id="open-playground">Open playground ↗</button>
+          </div>
+        </section>
+
+        <section id="lesson-view" class="view hidden">
+          <button class="back-link" id="back-home">← Back to garden</button>
+          <div class="lesson-header"><span class="kicker" id="lesson-kicker">LESSON 01</span><h1 id="lesson-title">Page structure</h1><p id="lesson-intro"></p></div>
+          <article class="lesson-body">
+            <h2 id="concept-title">The basic idea</h2>
+            <p id="concept-copy"></p>
+            <section class="example-workbench" aria-label="HTML example and its browser preview">
+              <div class="example-code-pane">
+                <div class="code-card-head"><span>✦ HTML CODE</span><button id="copy-code" class="tiny-btn">Copy code</button></div>
+                <pre><code id="lesson-code"></code></pre>
+              </div>
+              <div class="example-preview-pane">
+                <div class="example-preview-head"><span>◉ WHAT THE BROWSER SHOWS</span><span class="preview-status">LIVE EXAMPLE</span></div>
+                <div class="browser-chrome"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">your-website.com</span><span class="browser-lock">⌑</span></div>
+                <iframe id="lesson-preview" title="Example of the lesson rendered as a webpage" sandbox=""></iframe>
+              </div>
+            </section>
+            <p class="preview-caption">The code and its result belong together: this is one way the browser can display the HTML above.</p>
+            <div class="lesson-footer"><button class="primary-btn" id="next-lesson">Next lesson →</button></div>
+          </article>
+        </section>
+
+        <section id="playground-view" class="view hidden">
+          <button class="back-link" id="playground-back">← Back to garden</button>
+          <div class="lesson-header"><span class="kicker">EXPERIMENT ZONE ✧</span><h1>HTML playground</h1><p>Edit the code on the left. Your preview will update when you press Run.</p></div>
+          <div class="playground">
+            <div class="editor-panel"><div class="panel-head"><span>✎ YOUR HTML</span><button class="tiny-btn" id="reset-code">Reset</button></div><textarea id="playground-code" spellcheck="false" aria-label="HTML code editor"><h1>Hello, world! 🌷</h1>
+<p>I'm learning HTML in my own little garden.</p>
+<button>Click me</button></textarea><button class="primary-btn run-btn" id="run-code">Run code ▶</button></div>
+            <div class="preview-panel"><div class="panel-head"><span>◉ LIVE PREVIEW</span><span class="preview-status">YOUR PAGE</span></div><iframe id="preview-frame" title="HTML preview" sandbox="allow-scripts"></iframe></div>
+          </div>
+          <p class="playground-hint">✦ Tip: Try changing the heading, adding a list, or making a link. This preview runs your HTML locally in your browser.</p>
+        </section>
+
+        <section id="snippets-view" class="view hidden">
+          <button class="back-link" id="snippets-back">← Back to garden</button>
+          <div class="lesson-header"><span class="kicker">YOUR PERSONAL CODE LIBRARY ✿</span><h1>My Snippet Garden</h1><p>Create your own little components, experiment with the code, and save versions you can reuse in other projects.</p></div>
+          <div class="snippet-toolbar">
+            <label class="snippet-name-wrap"><span>PRESET NAME</span><input id="snippet-name" type="text" maxlength="60" placeholder="e.g. My pastel profile card"></label>
+            <div class="snippet-toolbar-actions"><button class="secondary-btn" id="new-snippet">New preset</button><button class="primary-btn" id="save-snippet">Save preset ♡</button></div>
+          </div>
+          <div class="snippet-workbench">
+            <div class="snippet-editor-panel">
+              <div class="snippet-editor-head"><span>✎ YOUR CODE</span><div class="snippet-tabs" role="tablist" aria-label="Code type"><button class="snippet-tab active" data-code-tab="html">HTML</button><button class="snippet-tab" data-code-tab="css">CSS</button><button class="snippet-tab" data-code-tab="js">JS</button></div></div>
+              <textarea id="snippet-html" class="snippet-code-editor" data-code-editor="html" spellcheck="false" aria-label="HTML code editor"><article class="profile-card">
+  <span class="flower">✿</span>
+  <h2>Hello, I'm growing!</h2>
+  <p>A little component made by me.</p>
+  <button>Say hello</button>
+</article></textarea>
+              <textarea id="snippet-css" class="snippet-code-editor hidden" data-code-editor="css" spellcheck="false" aria-label="CSS code editor">body {
+  font-family: Arial, sans-serif;
+  background: #fff8fb;
+  padding: 24px;
+}
+.profile-card {
+  max-width: 320px;
+  margin: 20px auto;
+  padding: 28px;
+  text-align: center;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 24px #8e7bc222;
+}
+.flower { color: #d77fa5; font-size: 28px; }
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: #8e7bc2;
+  color: white;
+}</textarea>
+              <textarea id="snippet-js" class="snippet-code-editor hidden" data-code-editor="js" spellcheck="false" aria-label="JavaScript code editor">document.querySelector('button')?.addEventListener('click', () => {
+  alert('Hello from your snippet!');
+});</textarea>
+              <div class="snippet-actions"><button class="tiny-btn" id="copy-active-code">Copy this code</button><button class="tiny-btn" id="copy-all-code">Copy all code</button></div>
+            </div>
+            <div class="snippet-preview-panel"><div class="snippet-preview-head"><span>◉ LIVE PREVIEW</span><span class="preview-status">UPDATES AS YOU TYPE</span></div><div class="browser-chrome"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">your-snippet.preview</span><span class="browser-lock">⌑</span></div><iframe id="snippet-preview" title="Live preview of your saved code preset" sandbox="allow-scripts"></iframe></div>
+          </div>
+          <section class="saved-snippets-section"><div class="section-heading"><div><span class="kicker">YOUR COLLECTION</span><h2>Saved presets</h2></div><span class="muted" id="snippet-count">0 presets</span></div><div id="saved-snippets" class="saved-snippets"><p class="empty-snippets">Your saved presets will grow here. Make something and save it!</p></div></section>
+          <p class="snippet-storage-note">✦ Presets are saved in this browser on this device. They are not synced across browsers or devices.</p>
+        </section>
+
+        <section id="notes-view" class="view hidden">
+          <button class="back-link" id="notes-back">← Back to garden</button>
+          <div class="lesson-header"><span class="kicker">YOUR PERSONAL NOTEBOOK ✎</span><h1>My Notes</h1><p>A little space for reminders, explanations, questions, and things you discover while learning.</p></div>
+          <div class="notes-app">
+            <aside class="notes-list-panel">
+              <div class="notes-list-top"><span>MY NOTES</span><button class="primary-btn notes-new-btn" id="notes-new">＋ New note</button></div>
+              <input id="notes-filter" class="notes-filter" type="search" placeholder="Find a note..." aria-label="Filter notes">
+              <div class="notes-filter-tabs"><button class="notes-filter-tab active" data-notes-filter="all">All</button><button class="notes-filter-tab" data-notes-filter="pinned">Pinned</button></div>
+              <div id="notes-list" class="notes-list" aria-live="polite"></div>
+              <p class="notes-list-foot">Saved on this browser and device</p>
+            </aside>
+            <div class="notes-editor-panel">
+              <div class="notes-editor-toolbar">
+                <span id="notes-save-status" class="notes-save-status" aria-live="polite">Saved</span>
+                <div class="notes-toolbar-actions"><button class="tiny-btn" id="notes-pin" title="Pin note">☆ Pin</button><button class="tiny-btn" id="notes-export">↓ Export</button><button class="tiny-btn notes-delete-btn" id="notes-delete">Delete</button><button class="primary-btn notes-save-btn" id="notes-save">Save note</button></div>
+              </div>
+              <input id="personal-notes-title" class="personal-notes-title" type="text" maxlength="120" placeholder="Title" aria-label="Note title">
+              <div class="notes-format-toolbar" aria-label="Writing tools"><button class="tiny-btn" data-note-insert="**bold**" title="Bold">B</button><button class="tiny-btn" data-note-insert="_italic_" title="Italic"><i>I</i></button><button class="tiny-btn" data-note-insert="## Heading" title="Heading">H</button><button class="tiny-btn" data-note-insert="☐ " title="Checklist">☐ Checklist</button><button class="tiny-btn" data-note-insert="`code`" title="Inline code">&lt;/&gt;</button></div>
+              <textarea id="personal-notes-body" class="personal-notes-body" placeholder="Start writing here...
+
+Capture an idea, keep a code example, or make a little checklist." aria-label="Note content"></textarea>
+              <div class="notes-editor-footer"><span id="notes-word-count">0 words</span><span id="notes-updated">Your ideas, all in one place ✿</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="search-view" class="view hidden">
+          <button class="back-link" id="search-back">← Back</button>
+          <div class="lesson-header"><span class="kicker">FIND A NOTE</span><h1>Search results</h1><p id="search-summary"></p></div>
+          <div id="search-results" class="search-results"></div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer"><span>✿ HTML Garden</span><span>Made for curious minds, one tag at a time.</span></footer>
+  </div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
