@@ -1,53 +1,81 @@
-const lessons = {
+// Lesson content lives in plain .txt files in the lessons/ folder, one file
+// per lesson, so lessons can be written and edited without touching any
+// JavaScript. Each file is divided into ===SECTION=== blocks; see
+// lessons/structure.txt for the format, or the README.
+const lessonOrder = [
+  "structure",
+  "elements",
+  "text",
+  "formatting",
+  "attributes",
+  "links",
+  "images",
+  "lists",
+  "tables",
+  "quotations",
+  "comments",
+  "styles",
+  "semantic",
+  "forms",
+  "media"
+];
 
-  structure: {
-    title: "Page structure", kicker: "LESSON 01 · !DOCTYPE",
-    intro: "Every HTML page has a basic structure. Think of it as the frame that holds all your page content together.",
-    concept: "A page's skeleton",
-    copy: "The <!DOCTYPE html> declaration tells the browser to use modern HTML. The html element wraps the whole document. The head contains page information, while the body contains the content visitors see.",
-    code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My first page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>Welcome to my page.</p>\n</body>\n</html>',
-      preview: `<main><span class="tag">My First Page</span><h1>Hello, world! 🍎</h1><p>Welcome to my page.</main>`
-  },
+const lessons = {};
 
-  elements: {
-    title: "Elements & tags", kicker: "LESSON 02 · TAGS",
-    intro: "HTML uses elements to describe different kinds of content. Tags are the markers we write to create those elements.",
-    concept: "Tags make elements",
-    copy: "Most elements use an opening tag and a closing tag, with content in between. The closing tag has a forward slash. Some elements, such as img and br, are void elements and do not wrap content.",
-    code: '<p>This is a paragraph.</p>\n<strong>This text is important.</strong>\n<br>\n<img src="apple.jpg" alt="An apple">',
-      preview: `<main><p>This is a paragraph.</p><p><strong>This text is important.</strong></main>`
-  },
+// Splits a lesson .txt file into its ===SECTION=== blocks. Every line until
+// the next marker (or the end of the file) belongs to the section above it.
+function parseLessonFile(text) {
+  const data = {};
+  let key = null;
+  let buffer = [];
+  const flush = () => {
+    if (key) data[key] = buffer.join("\n").trim();
+    buffer = [];
+  };
+  text.split(/\r?\n/).forEach(line => {
+    const match = line.match(/^===([A-Z]+)===\s*$/);
+    if (match) {
+      flush();
+      key = match[1].toLowerCase();
+    } else if (key) {
+      buffer.push(line);
+    }
+  });
+  flush();
+  return data;
+}
 
-  text: {
-    title: "Text & headings", kicker: "LESSON 03 · CONTENT",
-    intro: "Headings create a content outline, while paragraphs and text-level elements help communicate your message.",
-    concept: "Give text some structure",
-    copy: "HTML has six heading levels, from h1 (highest importance) to h6 (lowest). Use headings for structure, not just to make text look bigger. Use p for paragraphs and strong or em when the meaning calls for emphasis.",
-    code: '<h1>My grocery list</h1>\n<h2>Today’s notes</h2>\n<p>I learned a little HTML today.</p>\n<p><strong>Remember:</strong> practise often.</p>\n<p>This is <em>important</em> to me.</p>',
-      preview: `<main><h1>My grocery list</h1><h2>Today’s notes</h2><p>I learned a little HTML today.</p><p><strong>Remember:</strong> practise often.</p><p>This is <em>important</em> to me.</p></main>`
-  },
-
-  links: {
-    title: "Links", kicker: "LESSON 04 · NAVIGATION",
-    intro: "Links connect your page to another page, a file, or a specific place within the same page.",
-    concept: "Connect one place to another",
-    copy: "The anchor element (a) creates a link. Its href attribute tells the browser where the link should go. Link text should describe the destination so people know what to expect.",
-    code: '<a href="https://developer.mozilla.org/">\n  Visit MDN Web Docs\n</a>\n\n<a href="about.html">About this website</a>',
-      preview: `<main><a href="https://developer.mozilla.org/">Visit MDN Web Docs</a><a href="about.html">About this website</a></main>`
-  },
-
-  images: {
-    title: "Images", kicker: "LESSON 05 · MEDIA",
-    intro: "The img element places an image on a page. A useful text alternative makes the image more accessible.",
-    concept: "Add images thoughtfully",
-    copy: "The src attribute points to the image file. The alt attribute provides alternative text for people who cannot see the image or when it cannot load. The img element is a void element, so it has no closing tag.",
-    code: '<img src="images/orange.jpg"\n     alt="A fresh orange"\n     width="400">',
-      preview: `<main><img src="https://i.pinimg.com/1200x/41/06/c9/4106c9e8417a16dae9202f161ba80ba7.jpg" alt="An orange" width="200"></main>`
+// Fetches and parses every lesson .txt file. Fetching local files only works
+// when this page is served over http:// (a local server), not when the
+// index.html file is opened directly — see the README for how to run one.
+async function loadLessons() {
+  try {
+    await Promise.all(lessonOrder.map(async id => {
+      const response = await fetch(`lessons/${id}.txt`);
+      if (!response.ok) throw new Error(`${id}.txt: ${response.status}`);
+      lessons[id] = parseLessonFile(await response.text());
+    }));
+  } catch (err) {
+    console.error("Could not load lesson files:", err);
+    lessonOrder.forEach(id => {
+      lessons[id] = {
+        title: "Lesson unavailable",
+        kicker: "LOCAL SERVER NEEDED",
+        intro: "This page needs to be viewed through a local server for its lesson text to load.",
+        concept: "Fetching lessons/*.txt failed",
+        copy: "Opening index.html directly from disk blocks the browser from fetching the lessons/*.txt files. Serve this folder with a local server instead (for example, run \"python3 -m http.server\" inside it, or use an editor's Live Server feature), then open the page through that server's address. See the README for details.",
+        code: "",
+        preview: "<main><p>Lesson text could not be loaded.</p></main>"
+      };
+    });
   }
-};
+  document.querySelectorAll(".nav-link[data-lesson]").forEach(button => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
+  document.querySelectorAll(".topic-card[data-go]").forEach(button => button.addEventListener("click", () => openLesson(button.dataset.go)));
+  $("#start-learning").addEventListener("click", () => openLesson("structure"));
+}
 
 const $ = (selector) => document.querySelector(selector);
-const allLessons = Object.keys(lessons);
+const allLessons = lessonOrder;
 let currentLesson = null;
 
 function showView(name) {
@@ -324,10 +352,7 @@ function searchNotes(query) {
   showView("search");
 }
 
-document.querySelectorAll(".nav-link[data-lesson]").forEach(button => button.addEventListener("click", () => openLesson(button.dataset.lesson)));
-document.querySelectorAll(".topic-card[data-go]").forEach(button => button.addEventListener("click", () => openLesson(button.dataset.go)));
-
-$("#start-learning").addEventListener("click", () => openLesson("structure"));
+loadLessons();
 
 $("#back-home").addEventListener("click", () => showView("welcome"));
 
