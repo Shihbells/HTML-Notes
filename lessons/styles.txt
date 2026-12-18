@@ -1,0 +1,16 @@
+===TITLE===
+HTML styles
+===KICKER===
+LESSON 12 · PRESENTATION
+===INTRO===
+The style attribute can apply CSS declarations directly to an individual HTML element. CSS controls how content looks, while HTML describes its structure and meaning.
+===CONCEPT===
+Style content with CSS
+===COPY===
+An inline style is written as style="property: value;". Multiple declarations are separated by semicolons. Inline styles are useful for small demonstrations, but larger websites are usually easier to maintain with stylesheets and reusable CSS rules.
+===CODE===
+<h1 style="color: teal;">A colorful heading</h1>
+<p style="font-size: 18px;">This paragraph is a little larger.</p>
+<p style="background-color: lightyellow;">This text has a background color.</p>
+===PREVIEW===
+<main><h1 style="color:teal">A colorful heading</h1><p style="font-size:18px">This paragraph is a little larger.</p><p style="background-color:lightyellow">This text has a background color.</p></main>

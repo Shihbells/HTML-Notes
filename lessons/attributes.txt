@@ -1,0 +1,18 @@
+===TITLE===
+HTML attributes
+===KICKER===
+LESSON 05 · ELEMENT DETAILS
+===INTRO===
+Attributes add extra information or settings to an HTML element. They are written inside the opening tag.
+===CONCEPT===
+Give elements extra information
+===COPY===
+An attribute usually has a name and a value, written as name="value". For example, href tells a link where to go, src tells an image which file to use, and alt describes an image. Some attributes, such as disabled, are Boolean attributes: their presence means the setting is on.
+===CODE===
+<a href="about.html" title="Learn about this site">About</a>
+
+<img src="cat.jpg" alt="A cat sleeping on a chair" width="300">
+
+<button disabled>Unavailable</button>
+===PREVIEW===
+<main><a href="about.html" title="Learn about this site">About</a><br><img src="https://placehold.co/300x160?text=Sleeping+Cat" alt="A cat sleeping on a chair" width="300"><br><button disabled>Unavailable</button></main>

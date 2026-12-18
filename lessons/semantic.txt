@@ -1,0 +1,25 @@
+===TITLE===
+Semantic page sections
+===KICKER===
+LESSON 13 · PAGE LANDMARKS
+===INTRO===
+Semantic HTML uses elements whose names describe the purpose of the content they contain. These elements make page structure clearer to people and assistive technologies.
+===CONCEPT===
+Describe each section's purpose
+===COPY===
+header often contains introductory content or a logo; nav groups navigation links; main contains the page's primary content; section groups a related topic; article is a self-contained composition; aside holds related side content; and footer contains closing information. Use these elements when they fit the content's meaning.
+===CODE===
+<header>
+  <h1>My Recipe Journal</h1>
+</header>
+<nav><a href="recipes.html">Recipes</a></nav>
+<main>
+  <article>
+    <h2>Chocolate Cookies</h2>
+    <p>A favorite weekend recipe.</p>
+  </article>
+  <aside>Tip: Chill the dough first.</aside>
+</main>
+<footer><p>Made with care.</p></footer>
+===PREVIEW===
+<main><header><h1>My Recipe Journal</h1></header><nav><a href="recipes.html">Recipes</a></nav><article><h2>Chocolate Cookies</h2><p>A favorite weekend recipe.</p></article><aside>Tip: Chill the dough first.</aside><footer><p>Made with care.</p></footer></main>
