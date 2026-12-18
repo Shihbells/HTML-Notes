@@ -1,7 +1,7 @@
 ===TITLE===
 Text formatting
 ===KICKER===
-LESSON 09 · EMPHASIS
+LESSON 04 · EMPHASIS
 ===INTRO===
 HTML includes elements that communicate emphasis, importance, and other text meanings. Some elements may change how text looks, but their meaning is important too.
 ===CONCEPT===
