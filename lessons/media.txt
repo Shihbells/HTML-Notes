@@ -1,0 +1,30 @@
+===TITLE===
+Embedding External Media and Links
+===KICKER===
+LESSON 16 · EXTERNAL RESOURCES
+===INTRO===
+HTML can connect webpages to external resources such as YouTube videos, audio files, and other websites. Different HTML elements are used depending on whether you want to open a resource, display it, or play it directly.
+===CONCEPT===
+Link to or embed external content
+===COPY===
+The a element uses the href attribute to create a clickable link to another webpage or resource. YouTube links can be opened directly using a elements, but they cannot be used as the source of an audio or video element because they point to a webpage rather than a media file.
+
+The iframe element allows you to embed external webpages and supported video players directly into your page. YouTube provides an embed URL that can be used with iframe.
+
+The audio and video elements use src or source to load actual media files, such as MP3 or MP4 files. These elements cannot directly play ordinary YouTube webpage URLs.
+
+The target="\_blank" attribute opens a link in a new tab. When embedding external content, remember that some websites restrict embedding, and external resources may require an internet connection.
+===CODE===
+<!-- Open a YouTube video in a new tab -->
+<a href="https://youtu.be/" target="\_blank"> Watch the HTML Lesson</a>
+
+<!-- Embed a YouTube video in the webpage -->
+<iframe width="400" height="225" src="https://www.youtube.com/embed/" title="HTML Lesson Video" allowfullscreen> </iframe>
+
+<!-- Play a direct audio file -->
+<audio controls><source src="audio/song.mp3" type="audio/mpeg"></audio>
+
+<!-- Play a direct video file -->
+<video width="400" controls><source src="video/lesson.mp4" type="video/mp4"></video> 
+===PREVIEW===
+<main><p><a href="https://youtu.be/4_6pQY1diaw?si=dpXpfkuCoOKfgCsb" target="_blank">Try the link!</a></p><iframe width="300" height=auto src="https://www.youtube.com/embed/rYlHy5PbWiA?si=2gvtulELdIOWb4ev" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>Audio and video examples need real media files to play.</p><audio controls><source src="https://youtu.be/rYlHy5PbWiA?si=2gvtulELdIOWb4ev" type="audio></audio><br><video width="300" controls></video></main>

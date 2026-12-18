@@ -1,0 +1,31 @@
+===TITLE===
+Lists
+===KICKER===
+LESSON 07 · ORGANIZING CONTENT
+===INTRO===
+Lists group related items so readers can scan information more easily. HTML provides unordered, ordered, and description lists.
+===CONCEPT===
+Group related information
+===COPY===
+Use ul for a bulleted list and ol for a numbered or ordered list. Each list item belongs inside an li element. A dl description list uses dt for a term and dd for its description. Choose the list type based on the meaning of the content.
+===CODE===
+<h2>Shopping list</h2>
+<ul>
+  <li>Apples</li>
+  <li>Bread</li>
+  <li>Milk</li>
+</ul>
+
+<h2>Steps</h2>
+<ol>
+  <li>Open the editor</li>
+  <li>Write HTML</li>
+  <li>Preview the page</li>
+</ol>
+
+<dl>
+  <dt>HTML</dt>
+  <dd>Structures web page content.</dd>
+</dl>
+===PREVIEW===
+<main><h2>Shopping list</h2><ul><li>Apples</li><li>Bread</li><li>Milk</li></ul><h2>Steps</h2><ol><li>Open the editor</li><li>Write HTML</li><li>Preview the page</li></ol><dl><dt>HTML</dt><dd>Structures web page content.</dd></dl></main>

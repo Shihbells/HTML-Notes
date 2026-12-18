@@ -1,0 +1,18 @@
+===TITLE===
+Links
+===KICKER===
+LESSON 04 · NAVIGATION
+===INTRO===
+Links connect your page to another page, a file, or a specific place within the same page.
+===CONCEPT===
+Connect one place to another
+===COPY===
+The anchor element (a) creates a link. Its href attribute tells the browser where the link should go. Link text should describe the destination so people know what to expect.
+===CODE===
+<a href="https://developer.mozilla.org/">
+  Visit MDN Web Docs
+</a>
+
+<a href="about.html">About this website</a>
+===PREVIEW===
+<main><a href="https://developer.mozilla.org/">Visit MDN Web Docs</a><br><a href="about.html">About this website</a></main>

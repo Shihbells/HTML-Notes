@@ -1,0 +1,18 @@
+===TITLE===
+HTML comments
+===KICKER===
+LESSON 11 · CODE NOTES
+===INTRO===
+Comments let developers leave notes inside the HTML source. They are not displayed as normal page content.
+===CONCEPT===
+Leave notes in your source
+===COPY===
+Write a comment between <!-- and -->. Comments can explain a section, leave a reminder, or temporarily hide markup while testing. Do not put passwords or private information in comments because visitors can still inspect the page source.
+===CODE===
+<!-- Main page heading -->
+<h1>My learning journal</h1>
+
+<!-- TODO: Add a section about CSS -->
+<p>I am learning HTML one topic at a time.</p>
+===PREVIEW===
+<main><h1>My learning journal</h1><p>I am learning HTML one topic at a time.</p></main>

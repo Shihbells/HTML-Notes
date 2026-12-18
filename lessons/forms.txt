@@ -1,0 +1,22 @@
+===TITLE===
+HTML forms
+===KICKER===
+LESSON 14 · USER INPUT
+===INTRO===
+Forms collect information from visitors, such as a name, search query, or feedback message. Form controls let users enter or select data.
+===CONCEPT===
+Collect information from users
+===COPY===
+The form element groups controls for submitting information. label describes a control, input creates many types of fields, textarea provides multi-line text, and button creates an action button. The name attribute identifies submitted data, while type controls the kind of input. This example demonstrates markup only; it does not send data to a server.
+===CODE===
+<form action="/submit" method="post">
+  <label for="name">Your name:</label>
+  <input type="text" id="name" name="name" required>
+
+  <label for="message">Message:</label>
+  <textarea id="message" name="message"></textarea>
+
+  <button type="submit">Send</button>
+</form>
+===PREVIEW===
+<main><form><label for="name">Your name:</label> <input type="text" id="name" name="name" required><br><label for="message">Message:</label><br><textarea id="message" name="message"></textarea><br><button type="submit">Send</button></form></main>

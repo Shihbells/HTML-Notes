@@ -1,0 +1,24 @@
+===TITLE===
+Page structure
+===KICKER===
+LESSON 01 · !DOCTYPE
+===INTRO===
+Every HTML page has a basic structure. Think of it as the frame that holds all your page content together.
+===CONCEPT===
+A page's skeleton
+===COPY===
+The <!DOCTYPE html> declaration tells the browser to use modern HTML. The html element wraps the whole document. The head contains page information, while the body contains the content visitors see.
+===CODE===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My first page</title>
+</head>
+<body>
+  <h1>Hello, world!</h1>
+  <p>Welcome to my page.</p>
+</body>
+</html>
+===PREVIEW===
+<main><span class="tag">My First Page</span><h1>Hello, world!</h1><p>Welcome to my page.</main>

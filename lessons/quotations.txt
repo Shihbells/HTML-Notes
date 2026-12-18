@@ -1,0 +1,20 @@
+===TITLE===
+Quotations and citations
+===KICKER===
+LESSON 10 · QUOTED CONTENT
+===INTRO===
+HTML has elements for quotations and references. These elements help distinguish quoted text from the surrounding content.
+===CONCEPT===
+Show when text is quoted
+===COPY===
+Use blockquote for a longer quotation displayed as a separate block. Use q for a short inline quotation. The cite element can identify the title of a creative work, while the cite attribute on blockquote can provide a source URL. Browsers may add quotation marks to q automatically.
+===CODE===
+<blockquote cite="https://www.w3.org/">
+  The web is designed to work for everyone.
+</blockquote>
+
+<p>My teacher said, <q>Practice makes progress.</q></p>
+
+<p><cite>HTML Tutorial</cite> is a learning resource.</p>
+===PREVIEW===
+<main><blockquote>The web is designed to work for everyone.</blockquote><p>My teacher said, <q>Practice makes progress.</q></p><p><cite>HTML Tutorial</cite> is a learning resource.</p></main>

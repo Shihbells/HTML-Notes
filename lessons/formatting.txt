@@ -1,0 +1,18 @@
+===TITLE===
+Text formatting
+===KICKER===
+LESSON 09 · EMPHASIS
+===INTRO===
+HTML includes elements that communicate emphasis, importance, and other text meanings. Some elements may change how text looks, but their meaning is important too.
+===CONCEPT===
+Mark meaning, not just appearance
+===COPY===
+strong indicates important content, while em indicates stress emphasis. Other elements include mark for highlighted text, small for side comments, del for deleted text, and ins for inserted text. Use elements that describe the meaning you intend rather than choosing tags only for their visual effect.
+===CODE===
+<p><strong>Important:</strong> Save your work.</p>
+<p>Please <em>read carefully</em>.</p>
+<p>Your search term is <mark>HTML</mark>.</p>
+<p>Old price: <del>₱150</del> New price: <ins>₱120</ins></p>
+<p><small>Prices may change.</small></p>
+===PREVIEW===
+<main><p><strong>Important:</strong> Save your work.</p><p>Please <em>read carefully</em>.</p><p>Your search term is <mark>HTML</mark>.</p><p>Old price: <del>₱150</del> New price: <ins>₱120</ins></p><p><small>Prices may change.</small></p></main>
